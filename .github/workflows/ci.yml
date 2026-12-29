@@ -1,0 +1,16 @@
+name: CI
+on:
+  push:
+    branches: [ main, 'feature/**' ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify fixture
+        run: |
+          echo "veylo hosted ci verify"
+          test -f README.md
+          if [ -f fail-ci.txt ]; then echo "intentional failure marker present"; exit 1; fi
